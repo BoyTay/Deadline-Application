@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_sheet_top"
+    android:padding="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sheet_handle"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thống kê"
+        android:textSize="22sp"
+        android:fontFamily="@font/inter_bold"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="20dp"/>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggle_group_range"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:singleSelection="true"
+        app:checkedButton="@+id/btn_week"
+        app:selectionRequired="true"
+        android:layout_marginBottom="32dp">
+        <Button
+            android:id="@+id/btn_week"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="TUẦN"
+            android:textSize="12sp"
+            android:letterSpacing="0.05"
+            android:fontFamily="@font/inter_bold"
+            app:strokeColor="@color/primary"
+            android:textColor="@color/text_primary"/>
+        <Button
+            android:id="@+id/btn_month"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="THÁNG"
+            android:textSize="12sp"
+            android:letterSpacing="0.05"
+            android:fontFamily="@font/inter_bold"
+            app:strokeColor="@color/primary"
+            android:textColor="@color/text_primary"/>
+        <Button
+            android:id="@+id/btn_year"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="NĂM"
+            android:textSize="12sp"
+            android:letterSpacing="0.05"
+            android:fontFamily="@font/inter_bold"
+            app:strokeColor="@color/primary"
+            android:textColor="@color/text_primary"/>
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- Biểu đồ tròn -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp">
+
+        <FrameLayout
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center">
+
+            <com.example.studyflow.ui.views.SimplePieChartView
+                android:id="@+id/pie_chart"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:id="@+id/tv_chart_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="0%"
+                android:textSize="32sp"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="@color/text_primary"/>
+        </FrameLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:layout_marginBottom="24dp">
+
+        <!-- Tổng số -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_stat_item"
+            android:paddingVertical="16dp"
+            android:layout_marginEnd="8dp">
+            <TextView
+                android:id="@+id/tv_total_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="26sp"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="#FF9500"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tổng số"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+
+        <!-- Hoàn thành -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_stat_item"
+            android:paddingVertical="16dp"
+            android:layout_marginEnd="8dp">
+            <TextView
+                android:id="@+id/tv_done_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="26sp"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="#34A853"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hoàn thành"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+
+        <!-- Còn lại -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_stat_item"
+            android:paddingVertical="16dp">
+            <TextView
+                android:id="@+id/tv_todo_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="26sp"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="#FF3B30"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Còn lại"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_medium"
+                android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_completion_rate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tỷ lệ hoàn thành: 0%"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:paddingBottom="16dp"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="@color/text_secondary"/>
+
+</LinearLayout>
